@@ -1,0 +1,36 @@
+diff --git a/app/orders/service.py b/app/orders/service.py
+index 9a8b7c6..5d4e3f2 100644
+--- a/app/orders/service.py
++++ b/app/orders/service.py
+@@ -20,22 +20,24 @@ class OrderService:
+     def create_order(self, cart, customer):
+-        total = 0
+-        for item in cart.items:
+-            price = item.product.price * item.quantity
+-            if item.product.on_sale:
+-                price = price * (1 - item.product.discount)
+-            total += price
++        total = self._calculate_total(cart)
+         order = Order(customer=customer, total=total)
+         self.repo.save(order)
+         return order
+ 
+     def preview_order(self, cart):
+-        total = 0
+-        for item in cart.items:
+-            price = item.product.price * item.quantity
+-            if item.product.on_sale:
+-                price = price * (1 - item.product.discount)
+-            total += price
+-        return total
++        return self._calculate_total(cart)
++
++    @staticmethod
++    def _calculate_total(cart):
++        total = 0
++        for item in cart.items:
++            price = item.product.price * item.quantity
++            if item.product.on_sale:
++                price *= 1 - item.product.discount
++            total += price
++        return total

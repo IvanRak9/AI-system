@@ -1,0 +1,31 @@
+# Демо-запуск commit-helper (Qwen3-4B-Instruct-2507 Q4_K_M, LM Studio, RTX 3050 Laptop 4 GB), 17.11.2026
+# Вивід скопійовано з терміналу без змін; спінер не показано, бо вивід ішов у файл, а не в термінал.
+
+$ git diff --staged
+diff --git a/greet.py b/greet.py
+index de5cf8d..2e37ebb 100644
+--- a/greet.py
++++ b/greet.py
+@@ -1,2 +1,6 @@
+-def greet(name):
+-    print("Hello " + name)
++def greet(name, lang="en"):
++    """Prints a greeting in English or Ukrainian."""
++    if not name.strip():
++        raise ValueError("name must not be empty")
++    phrase = "Привіт" if lang == "uk" else "Hello"
++    print(f"{phrase}, {name}!")
+
+$ python commit_helper.py
+[60 ток. за 1.5 с]
+feat(greet): add language parameter and validation to greet function
+
+- Introduce optional language parameter for greetings
+- Add input validation to prevent empty names
+- Support both English and Ukrainian greetings
+
+$ python commit_helper.py --base-url http://127.0.0.1:9999/v1   # сервер не запущено
+Не вдалося підключитися до http://127.0.0.1:9999/v1. Сервер запущено? Виконайте `lms server start` або увімкніть сервер у LM Studio.
+
+$ git reset -q; python commit_helper.py   # немає staged змін
+Немає змін: додайте файли через `git add` або передайте --diff-file.

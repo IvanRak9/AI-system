@@ -1,0 +1,22 @@
+diff --git a/api/routes/users.py b/api/routes/users.py
+index 3f2a1b0..8c9d4e1 100644
+--- a/api/routes/users.py
++++ b/api/routes/users.py
+@@ -12,9 +12,17 @@ router = APIRouter(prefix="/users")
+ 
+ 
+ @router.get("/")
+-def list_users(db: Session = Depends(get_db)):
+-    users = db.query(User).order_by(User.id).all()
+-    return [UserOut.from_orm(u) for u in users]
++def list_users(page: int = 1, per_page: int = 20, db: Session = Depends(get_db)):
++    if page < 1 or not 1 <= per_page <= 100:
++        raise HTTPException(status_code=400, detail="invalid pagination parameters")
++    query = db.query(User).order_by(User.id)
++    total = query.count()
++    users = query.offset((page - 1) * per_page).limit(per_page).all()
++    return {
++        "items": [UserOut.from_orm(u) for u in users],
++        "page": page,
++        "total": total,
++    }

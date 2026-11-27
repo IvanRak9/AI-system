@@ -1,0 +1,13 @@
+diff --git a/src/utils/chunk.js b/src/utils/chunk.js
+index a1b2c3d..d4e5f6a 100644
+--- a/src/utils/chunk.js
++++ b/src/utils/chunk.js
+@@ -1,8 +1,8 @@
+ export function chunk(array, size) {
+   const result = [];
+-  for (let i = 0; i <= array.length - size; i += size) {
++  for (let i = 0; i < array.length; i += size) {
+     result.push(array.slice(i, i + size));
+   }
+   return result;
+ }

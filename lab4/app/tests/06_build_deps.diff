@@ -1,0 +1,15 @@
+diff --git a/requirements.txt b/requirements.txt
+index 0a1b2c3..3d4e5f6 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,6 +1,6 @@
+-django==4.2.7
+-psycopg2-binary==2.9.7
+-celery==5.3.4
++django==4.2.16
++psycopg2-binary==2.9.9
++celery==5.3.6
+ redis==5.0.1
+-requests==2.31.0
++requests==2.32.3
+ gunicorn==21.2.0

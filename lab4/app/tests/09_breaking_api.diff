@@ -1,0 +1,29 @@
+diff --git a/sdk/client.py b/sdk/client.py
+index 2b3c4d5..6e7f8a9 100644
+--- a/sdk/client.py
++++ b/sdk/client.py
+@@ -30,18 +30,12 @@ class Client:
+-    def upload(self, path, bucket=None, public=False, legacy_auth=False):
+-        """Uploads a file. `legacy_auth` is deprecated since 2.0."""
+-        if legacy_auth:
+-            warnings.warn("legacy_auth is deprecated", DeprecationWarning)
+-            headers = {"X-Api-Key": self.api_key}
+-        else:
+-            headers = {"Authorization": f"Bearer {self.token}"}
++    def upload(self, path, bucket, public=False):
++        """Uploads a file to the given bucket."""
++        headers = {"Authorization": f"Bearer {self.token}"}
+         with open(path, "rb") as f:
+-            return self._post(f"/buckets/{bucket or self.default_bucket}/files", f, headers, public)
++            return self._post(f"/buckets/{bucket}/files", f, headers, public)
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 1a2b3c4..5d6e7f8 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,3 +1,8 @@
++## 3.0.0
++
++- `Client.upload()` now requires `bucket`.
++- Removed deprecated `legacy_auth` parameter.
++
+ ## 2.4.1

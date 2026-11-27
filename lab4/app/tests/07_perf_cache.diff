@@ -1,0 +1,20 @@
+diff --git a/geo/lookup.py b/geo/lookup.py
+index 7b6a5c4..8c7d6e5 100644
+--- a/geo/lookup.py
++++ b/geo/lookup.py
+@@ -1,12 +1,14 @@
++from functools import lru_cache
+ import json
+ from pathlib import Path
+ 
+ DATA = Path(__file__).parent / "countries.json"
+ 
+ 
++@lru_cache(maxsize=1)
+ def _load_countries():
+     with open(DATA, encoding="utf-8") as f:
+         return json.load(f)
+ 
+ 
+ def country_by_code(code):
+     return _load_countries().get(code.upper())

@@ -1,0 +1,19 @@
+diff --git a/.github/workflows/tests.yml b/.github/workflows/tests.yml
+index 4c3b2a1..5d4c3b2 100644
+--- a/.github/workflows/tests.yml
++++ b/.github/workflows/tests.yml
+@@ -8,11 +8,14 @@ on:
+ jobs:
+   test:
+     runs-on: ubuntu-latest
++    strategy:
++      matrix:
++        python-version: ["3.10", "3.11", "3.12"]
+     steps:
+       - uses: actions/checkout@v4
+       - uses: actions/setup-python@v5
+         with:
+-          python-version: "3.10"
++          python-version: ${{ matrix.python-version }}
+       - run: pip install -r requirements.txt
+       - run: pytest -q

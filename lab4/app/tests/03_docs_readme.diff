@@ -1,0 +1,17 @@
+diff --git a/README.md b/README.md
+index 1111111..2222222 100644
+--- a/README.md
++++ b/README.md
+@@ -3,10 +3,14 @@
+-This libary helps you to parse CSV files fast.
++This library helps you parse CSV files fast.
+ 
+ ## Usage
+ 
+-Import the parser and call `parse()` with a path to the fiel.
++Import the parser and call `parse()` with a path to the file:
++
++```python
++from fastcsv import parse
++rows = parse("data.csv", delimiter=";")
++```

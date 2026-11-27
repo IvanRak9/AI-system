@@ -1,0 +1,12 @@
+label,model,concurrency,requests,errors,ttft_p50_s,ttft_p95_s,tokens_per_s_per_user_p50,throughput_tokens_per_s,reasoning
+explore: 4B ctx4096 gpu=max,qwen3-4b-instruct-2507,1,16,0,2.099,2.144,56.4,28.8,False
+explore: 4B ctx4096 gpu=max,qwen3-4b-instruct-2507,4,16,0,2.112,2.159,44.2,98.9,False
+"explore: 4B ctx4096 gpu=max, 127.0.0.1",qwen3-4b-instruct-2507,1,16,0,0.053,0.064,57.1,55.8,False
+"explore: 4B ctx4096 gpu=max, 127.0.0.1",qwen3-4b-instruct-2507,4,16,0,0.075,0.096,35.0,128.1,False
+"explore: 4B ctx4096 gpu=max, 127.0.0.1",qwen3-4b-instruct-2507,8,16,0,2.521,5.641,36.1,128.5,False
+"explore: 4B ctx8192 auto (before config), 127.0.0.1",qwen3-4b-instruct-2507,1,16,0,0.074,0.083,50.2,50.0,False
+"explore: 4B ctx8192 auto (before config), 127.0.0.1",qwen3-4b-instruct-2507,4,16,0,0.103,0.125,30.9,114.4,False
+"explore: 4B ctx8192 auto (before config), 127.0.0.1",qwen3-4b-instruct-2507,8,16,0,2.687,6.741,30.6,114.8,False
+"explore: 1.7B Q4_K_M ctx8192 gpu=max, no-think",qwen3-1.7b,1,16,0,0.053,0.062,99.0,96.1,False
+"explore: 1.7B Q4_K_M ctx8192 gpu=max, no-think",qwen3-1.7b,4,16,0,0.07,0.101,55.6,205.5,False
+"explore: 1.7B Q4_K_M ctx8192 gpu=max, no-think",qwen3-1.7b,8,16,0,1.698,3.412,54.6,198.5,False

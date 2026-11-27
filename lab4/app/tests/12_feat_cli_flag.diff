@@ -1,0 +1,18 @@
+diff --git a/tools/report.py b/tools/report.py
+index 5a6b7c8..9d0e1f2 100644
+--- a/tools/report.py
++++ b/tools/report.py
+@@ -8,10 +8,17 @@ def main():
+     parser = argparse.ArgumentParser(description="Звіт про продажі")
+     parser.add_argument("csv", help="файл з продажами")
++    parser.add_argument("--format", choices=["text", "json"], default="text",
++                        help="формат виводу")
+     args = parser.parse_args()
+     totals = summarize(load(args.csv))
+-    for region, total in totals.items():
+-        print(f"{region}: {total:.2f} грн")
++    if args.format == "json":
++        print(json.dumps(totals, ensure_ascii=False, indent=2))
++    else:
++        for region, total in totals.items():
++            print(f"{region}: {total:.2f} грн")
