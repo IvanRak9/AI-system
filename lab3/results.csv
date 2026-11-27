@@ -1,0 +1,13 @@
+section,model,settings,n_params,best_iter,val_loss,val_loss_per_char,val_bpc,train_minutes,accuracy,macro_f1,time_s,coverage
+3. mini-GPT,minigpt_v1,"{""vocab"": 8000, ""context_len"": 64, ""embed_dim"": 128, ""n_heads"": 4, ""n_layers"": 4, ""dropout"": 0.1, ""batch_size"": 64, ""lr"": 0.0003, ""max_iters"": 3000, ""eval_interval"": 250, ""eval_iters"": 50}",2856000.0,2999.0,5.4493,1.4982,2.1614,1.8,,,,
+3. mini-GPT,minigpt_v2,"{""vocab"": 8000, ""context_len"": 128, ""embed_dim"": 192, ""n_heads"": 6, ""n_layers"": 6, ""dropout"": 0.1, ""batch_size"": 64, ""lr"": 0.0003, ""max_iters"": 3000, ""eval_interval"": 250, ""eval_iters"": 50}",5770688.0,2999.0,4.9073,1.3491,1.9464,7.5,,,,
+3. mini-GPT,minigpt_v3,"{""vocab"": 2000, ""context_len"": 64, ""embed_dim"": 128, ""n_heads"": 4, ""n_layers"": 4, ""dropout"": 0.1, ""batch_size"": 64, ""lr"": 0.0003, ""max_iters"": 3000, ""eval_interval"": 250, ""eval_iters"": 50}",1314000.0,2999.0,4.3398,1.643,2.3703,1.8,,,,
+5. zero-shot,MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli,"uk labels, uk template",106995075.0,,,,,,0.7,0.674,0.6,
+5. zero-shot,MoritzLaurer/mDeBERTa-v3-base-mnli-xnli,"uk labels, uk template",278811651.0,,,,,,0.85,0.843,2.9,
+5. zero-shot,joeddav/xlm-roberta-large-xnli,"uk labels, uk template",559893507.0,,,,,,0.9,0.899,1.89,
+5. zero-shot settings,joeddav/xlm-roberta-large-xnli,"база: uk labels, 'Ця новина про {}.'",,,,,,,0.9,0.899,1.78,1.0
+5. zero-shot settings,joeddav/xlm-roberta-large-xnli,шаблон за замовчуванням 'This example is {}.',,,,,,,0.85,0.854,1.76,1.0
+5. zero-shot settings,joeddav/xlm-roberta-large-xnli,англ. мітки + 'This news is about {}.',,,,,,,1.0,1.0,1.76,1.0
+5. zero-shot settings,joeddav/xlm-roberta-large-xnli,multi_label=True,,,,,,,0.95,0.949,1.82,1.0
+5. zero-shot settings,joeddav/xlm-roberta-large-xnli,поріг впевненості 0.5,,,,,,,0.8,0.73,2.36,0.8
+5. zero-shot settings,joeddav/xlm-roberta-large-xnli,поріг впевненості 0.7,,,,,,,0.6,0.586,2.06,0.6
